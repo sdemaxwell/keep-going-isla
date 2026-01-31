@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Isla — living sporty with an autoimmune disease. Stories, tips, and community to help you pursue your passion through challenges." />
+  <title>Keep Going, Isla</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b33;
+      --text:#e9eefc;
+      --muted:#b8c3e6;
+      --accent:#7aa7ff;
+      --accent2:#6ef3c5;
+      --ring: rgba(122,167,255,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1040px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(122,167,255,.20), transparent 55%),
+                  radial-gradient(900px 500px at 90% 30%, rgba(110,243,197,.14), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background: rgba(11,18,32,.55); border-bottom: 1px solid rgba(255,255,255,.08)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px;}
+    .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; letter-spacing:.2px;}
+    .dot{width:12px; height:12px; border-radius:999px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 0 6px rgba(122,167,255,.12)}
+    .links{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{opacity:.9; text-decoration:none; padding:8px 10px; border-radius:999px}
+    .links a:focus, .links a:hover{outline:none; background: rgba(255,255,255,.06)}
+
+    .hero{padding:54px 0 20px;}
+    .heroGrid{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; align-items:stretch;}
+    @media (max-width: 900px){.heroGrid{grid-template-columns:1fr}}
+
+    .headline{font-size:44px; line-height:1.05; margin:0 0 14px;}
+    @media (max-width: 520px){.headline{font-size:36px}}
+    .sub{color:var(--muted); font-size:18px; margin:0 0 22px; max-width: 60ch;}
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px; text-decoration:none; font-weight:650;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+    .btnPrimary{background: linear-gradient(135deg, rgba(122,167,255,.9), rgba(110,243,197,.8)); color:#061022; border-color: transparent;}
+    .btn:focus{outline: 3px solid var(--ring); outline-offset: 2px}
+
+    .card{background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.10); border-radius: var(--radius); box-shadow: var(--shadow);}
+    .heroCard{padding:18px; display:flex; flex-direction:column; gap:14px;}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background: rgba(122,167,255,.10); border: 1px solid rgba(122,167,255,.25); width: fit-content; color: var(--text)}
+    .badge span{color:var(--muted)}
+
+    .statGrid{display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:auto;}
+    @media (max-width: 520px){.statGrid{grid-template-columns:1fr;}}
+    .stat{padding:14px; border-radius: 14px; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.08)}
+    .stat b{display:block; font-size:18px}
+    .stat small{color:var(--muted)}
+
+    section{padding:28px 0}
+    h2{margin:0 0 10px; font-size:26px}
+    p{margin:0 0 12px}
+
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:14px;}
+    @media (max-width: 900px){.grid2{grid-template-columns:1fr}}
+
+    .tile{padding:18px}
+    .tile h3{margin:0 0 8px; font-size:18px}
+    .tile p{color:var(--muted)}
+
+    .quote{padding:18px; border-left: 4px solid rgba(110,243,197,.8);}
+    .quote p{margin:0; font-size:18px}
+    .quote cite{display:block; margin-top:10px; color: var(--muted); font-style:normal}
+
+    .stories{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;}
+    @media (max-width: 900px){.stories{grid-template-columns:1fr}}
+    .story{padding:18px}
+    .story .tag{display:inline-block; padding:6px 10px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:var(--muted); font-size:13px; margin-bottom:10px}
+    .story h3{margin:0 0 8px}
+    .story p{color:var(--muted)}
+
+    form{display:grid; gap:10px; margin-top:10px}
+    label{font-weight:600}
+    input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      padding: 12px 12px;
+      font: inherit;
+    }
+    input:focus, textarea:focus{outline: 3px solid var(--ring); outline-offset: 2px}
+    textarea{min-height:110px; resize: vertical}
+    .fine{color:var(--muted); font-size: 13px}
+
+    footer{padding:28px 0 50px; border-top:1px solid rgba(255,255,255,.10); color: var(--muted)}
+    .footGrid{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+    .skip{position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip:focus{left:16px; top:16px; width:auto; height:auto; padding:10px 12px; border-radius:999px; background: rgba(0,0,0,.65); border:1px solid rgba(255,255,255,.18)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Keep Going, Isla</span>
+      </a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#stories">Stories</a>
+        <a href="#connect">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="top" class="hero">
+      <div class="heroGrid">
+        <div>
+          <h1 class="headline">Pursue your passion —<br/>even on the hard days.</h1>
+          <p class="sub">Hi, I’m <b>Isla</b>. I live with an autoimmune disease and I’m still committed to sport. This page is here to remind you that your goals can adapt — and your identity is bigger than your diagnosis.</p>
+          <div class="ctaRow" role="group" aria-label="Call to action">
+            <a class="btn btnPrimary" href="#toolkit">Explore the Toolkit</a>
+            <a class="btn" href="#connect">Share Your Story</a>
+          </div>
+        </div>
+
+        <aside class="card heroCard" aria-label="Quick facts">
+          <div class="badge">⚡ <b>What this is</b> <span>Motivation + practical ideas</span></div>
+          <div class="badge">🧭 <b>Who it’s for</b> <span>Anyone facing challenges</span></div>
+          <div class="badge">🤝 <b>How to use it</b> <span>Borrow what works, leave the rest</span></div>
+          <div class="statGrid" aria-label="Highlights">
+            <div class="stat"><b>Small wins</b><small>Count them daily</small></div>
+            <div class="stat"><b>Smart pacing</b><small>Train with flexibility</small></div>
+            <div class="stat"><b>Community</b><small>You’re not alone</small></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>My story</h2>
+      <div class="grid2">
+        <div class="card tile">
+          <h3>Sport is my anchor</h3>
+          <p>On high-energy days, I train. On low-energy days, I recover. Either way, I stay connected to what I love — because consistency can look different week to week.</p>
+          <p class="fine"><b>Note:</b> Nothing here is medical advice — always follow guidance from your clinician.</p>
+        </div>
+        <div class="card quote" aria-label="Quote">
+          <p>“You don’t need a perfect day to move forward. You just need an honest one.”</p>
+          <cite>— Isla</cite>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <h2>The Passion-Through-Challenges Toolkit</h2>
+      <p class="sub" style="margin-top:0">Practical ideas you can try immediately. Adapt them to your body, your schedule, and your goals.</p>
+
+      <div class="stories" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="card tile">
+          <h3>1) The “10% rule”</h3>
+          <p>When symptoms spike, do 10% of what you planned (or less). A gentle walk, mobility, or technique practice keeps the habit alive without forcing intensity.</p>
+        </div>
+        <div class="card tile">
+          <h3>2) Train in seasons</h3>
+          <p>Build a plan that expects fluctuations: push weeks, maintenance weeks, and recovery weeks. Progress isn’t linear — it’s layered.</p>
+        </div>
+        <div class="card tile">
+          <h3>3) Redefine “strong”</h3>
+          <p>Strength includes rest, boundaries, and asking for help. Celebrating recovery days is part of being an athlete.</p>
+        </div>
+        <div class="card tile">
+          <h3>4) Track what matters</h3>
+          <p>Log energy, sleep, stress, and symptoms alongside training. Patterns help you make smarter choices (and feel less “random”).</p>
+        </div>
+        <div class="card tile">
+          <h3>5) Make room for joy</h3>
+          <p>Pick one thing that’s purely fun: dancing, swimming, hiking, a sport with friends — joy is sustainable fuel.</p>
+        </div>
+        <div class="card tile">
+          <h3>6) A “bad day” script</h3>
+          <p>Write a short note to yourself for flare days: what you’ll do, who you’ll contact, and the reminder that this day isn’t forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <h2>Stories from the community</h2>
+      <p class="sub" style="margin-top:0">You can replace these placeholders with real submissions, short interviews, or your own weekly posts.</p>
+
+      <div class="stories">
+        <article class="card story">
+          <span class="tag">Small wins</span>
+          <h3>“I trained around my fatigue.”</h3>
+          <p>I stopped chasing perfect workouts and started celebrating consistency. Now I feel in control again.</p>
+        </article>
+        <article class="card story">
+          <span class="tag">Mindset</span>
+          <h3>“Rest made me faster.”</h3>
+          <p>When I treated recovery as training, my flare-ups reduced and my confidence improved.</p>
+        </article>
+        <article class="card story">
+          <span class="tag">Community</span>
+          <h3>“I found my people.”</h3>
+          <p>Being open about my limitations didn’t push others away — it helped me build supportive friendships.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="connect">
+      <h2>Connect</h2>
+      <div class="grid2">
+        <div class="card tile">
+          <h3>Share your story (template)</h3>
+          <p class="fine">This form is a front-end demo. To collect responses, connect it to a service like Google Forms, Formspree, or your website backend.</p>
+
+          <form onsubmit="event.preventDefault(); alert('Thanks — this demo form does not submit yet.');">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" placeholder="First name or nickname" />
+            </div>
+            <div>
+              <label for="sport">Your passion</label>
+              <input id="sport" name="sport" placeholder="Running, football, dance, art…" />
+            </div>
+            <div>
+              <label for="message">Your message to someone struggling</label>
+              <textarea id="message" name="message" placeholder="What would you tell them on a tough day?"></textarea>
+            </div>
+            <button class="btn btnPrimary" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="card tile">
+          <h3>Links</h3>
+          <p class="fine">Add your socials, newsletter, or resources here.</p>
+          <ul>
+            <li><a href="#" aria-label="Instagram link (placeholder)">Instagram</a></li>
+            <li><a href="#" aria-label="YouTube link (placeholder)">YouTube</a></li>
+            <li><a href="#" aria-label="Newsletter link (placeholder)">Newsletter</a></li>
+          </ul>
+          <p class="fine">Tip: a simple schedule helps: <b>1 post/week</b> (a training lesson, a flare-day strategy, or a mini story).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footGrid">
+        <div>
+          <b>Keep Going, Isla</b>
+          <div class="fine">A small corner of the internet for resilient passion.</div>
+        </div>
+        <div class="fine">© <span id="year"></span> Isla. Built with care.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
